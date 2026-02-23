@@ -1,0 +1,303 @@
+{
+  "kind": "build_request",
+  "title": "Build AI-Based Online Land Registration System",
+  "projectName": "Faceless Land Registry",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Implement Internet Identity authentication with role-based access control supporting three roles: Citizen, Registrar, and Admin. Store user roles and Google ID equivalents securely in the backend.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Google OAuth login only",
+          "Role-based system: Citizen, Registrar, Admin"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Users can authenticate using Internet Identity",
+        "System supports three distinct roles with appropriate permissions",
+        "User role is stored and persisted across sessions",
+        "Role determines dashboard and feature access"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Create a user profile creation form that collects: Full Name, Date of Birth, Address, Aadhaar/Government ID, Phone number, Email, passport-size photograph upload, and digital signature (drawing canvas or image upload). Store all profile data in the backend with encryption.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "After login, user must complete profile creation",
+          "Full Name, Date of Birth, Address, Aadhaar / Government ID, Phone number, Email, Upload passport-size photograph, Upload digital signature"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Profile form displays all required fields",
+        "Photograph upload accepts common image formats",
+        "Digital signature can be drawn on canvas or uploaded",
+        "Profile data is validated before submission",
+        "Profile data is stored encrypted in backend",
+        "User cannot proceed without completing profile"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Build a Document Management page where users can upload Government ID proof, Property ownership documents, Sale deed, and Supporting land records. Include document preview functionality, file metadata extraction, and duplicate detection.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Create a dedicated 'Document Update' page",
+          "Government ID proof, Property ownership documents, Sale deed, Supporting land records",
+          "Document preview, OCR extraction, AI document authenticity verification, Duplicate detection, Metadata validation"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Users can upload multiple document types with clear categorization",
+        "Uploaded documents can be previewed before submission",
+        "System extracts and displays document metadata",
+        "Duplicate documents are detected and flagged",
+        "Documents are stored securely in backend"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Implement AI document verification that performs OCR text extraction, validates document format, checks tampering indicators, matches owner name with profile name, and cross-checks ID number consistency. Generate and display Ownership match score, Authenticity score, and Verification status. Block registration if mismatch detected.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Extract text using OCR",
+          "Validate document format",
+          "Check tampering indicators",
+          "Match owner name with profile name",
+          "Cross-check ID number consistency",
+          "Ownership match score, Authenticity score, Verification status",
+          "If mismatch → Block registration"
+        ]
+      },
+      "acceptanceCriteria": [
+        "OCR extracts text from uploaded documents",
+        "Document format validation returns pass/fail status",
+        "Tampering indicators are analyzed and scored",
+        "Owner name from documents is compared against profile name",
+        "ID numbers across documents are cross-verified",
+        "Three scores are generated and stored: ownership match, authenticity, verification status",
+        "Registration flow is blocked if verification fails"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Create a face matching system that captures live face from webcam and compares it with the uploaded profile photograph. Generate a similarity score. If match score is below threshold, block video recording and display 'Face mismatch detected. Please try again.' Allow retry, and flag for manual verification after repeated failures. Only proceed to video consent if face matches.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Before video recording: Capture live face from webcam, Compare with uploaded profile photograph, Generate similarity score",
+          "If match score < threshold: Do NOT allow video recording, Show message: 'Face mismatch detected. Please try again.', Allow retry, If repeated failure → flag for manual verification",
+          "Only if face matches → proceed to video consent"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Webcam captures live face image",
+        "Live face is compared against stored profile photo",
+        "Similarity score is calculated and displayed",
+        "Video recording is blocked if similarity is below threshold",
+        "Error message is displayed on face mismatch",
+        "User can retry face verification",
+        "After 3 failed attempts, case is flagged for manual review",
+        "Video consent module is only accessible after successful face match"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Build a Land Registration form where users enter Property Survey Number, Property Address, Buyer Details, Seller Details, Market Value, and Land Area. Make this form accessible only after documents are verified.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Once documents are verified: User enters: Property Survey Number, Property Address, Buyer & Seller Details, Market Value, Land Area"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Form displays all required property fields",
+        "Form is only accessible after document verification passes",
+        "All fields are validated before submission",
+        "Property registration data is stored in backend"
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Implement a live video consent recording module that displays a dynamically generated legal consent script: 'I, [Name], voluntarily agree to register the property located at [Property Address]. I confirm that this transaction is made without force, coercion, or pressure.' Include live camera preview, liveness detection (blink/turn head), 30-second recording limit, prevention of pre-recorded video uploads, and re-record option. Stop recording immediately if live face during video does not match profile photo.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Display legal consent script dynamically: 'I, [Name], voluntarily agree to register the property located at [Property Address]. I confirm that this transaction is made without force, coercion, or pressure.'",
+          "Live camera preview, Liveness detection (blink / turn head), 30-second recording, Cannot upload pre-recorded video, Re-record option",
+          "If live face during video ≠ profile photo → Stop recording immediately → Ask for new recording"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Legal consent script is personalized with user name and property address",
+        "Live camera preview is visible during recording",
+        "Liveness detection prompts user to blink or turn head",
+        "Recording is limited to 30 seconds",
+        "Pre-recorded video uploads are blocked",
+        "User can re-record if needed",
+        "Continuous face matching occurs during recording",
+        "Recording stops immediately if face mismatch detected during video"
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "text": "Create AI video analysis functionality that extracts audio from recorded consent video, converts speech to text, verifies required legal keywords, and performs sentiment analysis (confidence detection, stress detection, hesitation detection, emotional polarity). Generate and store: Consent Confidence Score, Coercion Risk Score, Final AI Recommendation, video file, transcript, sentiment report, face match score, timestamp, and IP log.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "After submission: Extract audio, Convert speech to text, Verify required legal keywords, Perform sentiment analysis: Confidence detection, Stress detection, Hesitation detection, Emotional polarity",
+          "Generate: Consent Confidence Score, Coercion Risk Score, Final AI Recommendation",
+          "Store: Video file, Transcript, Sentiment report, Face match score, Timestamp, IP log"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Audio is extracted from video file",
+        "Speech is transcribed to text",
+        "Legal keywords from consent script are verified in transcript",
+        "Sentiment analysis detects confidence, stress, hesitation, and emotional polarity",
+        "Consent Confidence Score is calculated",
+        "Coercion Risk Score is calculated",
+        "Final AI Recommendation is generated",
+        "All analysis results are stored with video file, transcript, sentiment report, face match score, timestamp, and IP address"
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "text": "Build a Registrar Dashboard that allows registrars to view pending registrations, review document verification reports, play consent videos, view AI sentiment analysis, see authenticity and ownership scores, approve or reject registrations, add remarks, and download full audit reports as PDF. Log all registrar actions with timestamps.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Registrar can: Secure login, View pending registrations, View document verification report, Play consent video, View AI sentiment analysis, See authenticity & ownership score, Approve / Reject, Add remarks, Download full audit report (PDF)",
+          "All actions logged with timestamp"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Registrar dashboard displays list of pending registrations",
+        "Registrar can view detailed document verification reports",
+        "Consent videos can be played within dashboard",
+        "AI sentiment analysis results are displayed",
+        "Authenticity and ownership scores are visible",
+        "Registrar can approve or reject each registration",
+        "Registrar can add text remarks to registrations",
+        "Full audit report can be downloaded as PDF",
+        "All registrar actions are logged with timestamps in audit log"
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "text": "Design and implement a backend data model with collections for Users, Profiles, Documents, Registrations, VideoConsents, AIReports, and AuditLogs. Encrypt all sensitive data at rest. Implement immutable audit logging for all critical operations.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Use MongoDB with collections: Users, Profiles, Documents, Registrations, VideoConsents, AIReports, AuditLogs",
+          "All sensitive data encrypted at rest",
+          "Immutable audit logging"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend defines data types for all seven collections",
+        "Sensitive fields are encrypted before storage",
+        "Audit logs capture all critical operations with timestamps",
+        "Audit logs are immutable once written",
+        "Data relationships between collections are properly maintained"
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "text": "Apply a professional government-themed visual design with deep blue and white color scheme. Ensure the UI is clean, accessible, mobile responsive, and includes smooth transitions throughout the application.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Professional government look",
+          "Deep blue + white theme",
+          "Clean dashboard",
+          "Accessible UI",
+          "Mobile responsive",
+          "Smooth transitions"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Application uses deep blue and white as primary colors",
+        "UI follows government-style professional design patterns",
+        "All pages are mobile responsive",
+        "Transitions between pages and interactions are smooth",
+        "UI meets basic accessibility standards (contrast, focus states, keyboard navigation)"
+      ]
+    }
+  ],
+  "constraints": [
+    "Must use Internet Identity instead of Google OAuth for authentication",
+    "Must use Motoko backend instead of Node.js/Express/Python microservices",
+    "Must use React with TypeScript instead of Next.js",
+    "Cannot integrate external AI services (OpenAI, HuggingFace, Whisper, TensorFlow.js)",
+    "Cannot use MongoDB or any external databases",
+    "Cannot implement AWS S3 or external file storage",
+    "Cannot implement real-time WebSocket features",
+    "Cannot implement external video/audio processing APIs",
+    "Face matching, OCR, and AI analysis features must be simulated or use placeholder logic due to platform limitations",
+    "All data must be stored in Motoko stable variables within the single-actor backend"
+  ],
+  "nonGoals": [
+    "Integration with external blockchain systems",
+    "India-specific legal compliance validation",
+    "Registration Act, 1908 alignment",
+    "Department of Land Resources integration",
+    "SMS notifications via Twilio",
+    "Email notifications via SendGrid",
+    "Push notifications",
+    "Real-time video streaming",
+    "External payment gateway integration",
+    "Multi-language support",
+    "Advanced deepfake detection algorithms"
+  ],
+  "imageRequirements": {
+    "required": [
+      "Government seal/emblem icon for header and official documents (govt-seal.dim_64x64.png)",
+      "Professional background pattern for dashboard pages showing subtle geometric government-style design (dashboard-bg.dim_1920x1080.png)",
+      "Placeholder avatar icon for user profiles before photo upload (avatar-placeholder.dim_128x128.png)",
+      "Document upload icon illustration showing paper with upload arrow (doc-upload.dim_96x96.png)",
+      "Video camera icon for consent recording section (video-icon.dim_80x80.png)",
+      "Checkmark badge icon for verified status indicators (verified-badge.dim_48x48.png)",
+      "Warning shield icon for security and verification alerts (warning-shield.dim_64x64.png)"
+    ],
+    "edits": []
+  }
+}

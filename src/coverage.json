@@ -1,0 +1,283 @@
+{
+  "kind": "coverage_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-23T16:52:22.109Z",
+  "sources": {
+    "buildRequest": true,
+    "implementationPlan": true
+  },
+  "requirements": {
+    "total": 11,
+    "implemented": 8,
+    "items": [
+      {
+        "id": "REQ-1",
+        "summary": "Implement Internet Identity authentication with role-based access control supporting three roles: Citizen, Registrar, and Admin. Store user roles and Google ID equivalents securely in the backend.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/LoginButton.tsx",
+          "frontend/src/components/RoleBasedRoute.tsx",
+          "frontend/src/hooks/useUserRole.ts",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/App.tsx"
+        ]
+      },
+      {
+        "id": "REQ-10",
+        "summary": "Design and implement a backend data model with collections for Users, Profiles, Documents, Registrations, VideoConsents, AIReports, and AuditLogs. Encrypt all sensitive data at rest. Implement immutable audit logging for all critical operations.",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-11",
+        "summary": "Apply a professional government-themed visual design with deep blue and white color scheme. Ensure the UI is clean, accessible, mobile responsive, and includes smooth transitions throughout the application.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/index.css",
+          "frontend/tailwind.config.js",
+          "frontend/src/components/Layout.tsx",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/index.css",
+          "frontend/tailwind.config.js",
+          "frontend/src/components/Layout.tsx",
+          "frontend/src/App.tsx"
+        ]
+      },
+      {
+        "id": "REQ-2",
+        "summary": "Create a user profile creation form that collects: Full Name, Date of Birth, Address, Aadhaar/Government ID, Phone number, Email, passport-size photograph upload, and digital signature (drawing canvas or image upload). Store all profile data in the backend with encryption.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/ProfileSetupModal.tsx",
+          "frontend/src/components/SignatureCapture.tsx",
+          "frontend/src/hooks/useUserProfile.ts",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/ProfileSetupModal.tsx",
+          "frontend/src/components/SignatureCapture.tsx",
+          "frontend/src/App.tsx"
+        ]
+      },
+      {
+        "id": "REQ-3",
+        "summary": "Build a Document Management page where users can upload Government ID proof, Property ownership documents, Sale deed, and Supporting land records. Include document preview functionality, file metadata extraction, and duplicate detection.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/DocumentManagement.tsx",
+          "frontend/src/components/DocumentUploadCard.tsx",
+          "frontend/src/hooks/useDocuments.ts",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/DocumentManagement.tsx",
+          "frontend/src/components/DocumentUploadCard.tsx",
+          "frontend/src/App.tsx"
+        ]
+      },
+      {
+        "id": "REQ-4",
+        "summary": "Implement AI document verification that performs OCR text extraction, validates document format, checks tampering indicators, matches owner name with profile name, and cross-checks ID number consistency. Generate and display Ownership match score, Authenticity score, and Verification status. Block registration if mismatch detected.",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-5",
+        "summary": "Create a face matching system that captures live face from webcam and compares it with the uploaded profile photograph. Generate a similarity score. If match score is below threshold, block video recording and display 'Face mismatch detected. Please try again.' Allow retry, and flag for manual verification after repeated failures. Only proceed to video consent if face matches.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/FaceVerification.tsx",
+          "frontend/src/utils/faceMatching.ts"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/FaceVerification.tsx",
+          "frontend/src/utils/faceMatching.ts"
+        ]
+      },
+      {
+        "id": "REQ-6",
+        "summary": "Build a Land Registration form where users enter Property Survey Number, Property Address, Buyer Details, Seller Details, Market Value, and Land Area. Make this form accessible only after documents are verified.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/LandRegistration.tsx",
+          "frontend/src/hooks/useRegistrations.ts",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/LandRegistration.tsx",
+          "frontend/src/App.tsx"
+        ]
+      },
+      {
+        "id": "REQ-7",
+        "summary": "Implement a live video consent recording module that displays a dynamically generated legal consent script: 'I, [Name], voluntarily agree to register the property located at [Property Address]. I confirm that this transaction is made without force, coercion, or pressure.' Include live camera preview, liveness detection (blink/turn head), 30-second recording limit, prevention of pre-recorded video uploads, and re-record option. Stop recording immediately if live face during video does not match profile photo.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/VideoConsentRecorder.tsx",
+          "frontend/src/pages/VideoConsent.tsx",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/VideoConsentRecorder.tsx",
+          "frontend/src/pages/VideoConsent.tsx",
+          "frontend/src/App.tsx"
+        ]
+      },
+      {
+        "id": "REQ-8",
+        "summary": "Create AI video analysis functionality that extracts audio from recorded consent video, converts speech to text, verifies required legal keywords, and performs sentiment analysis (confidence detection, stress detection, hesitation detection, emotional polarity). Generate and store: Consent Confidence Score, Coercion Risk Score, Final AI Recommendation, video file, transcript, sentiment report, face match score, timestamp, and IP log.",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-9",
+        "summary": "Build a Registrar Dashboard that allows registrars to view pending registrations, review document verification reports, play consent videos, view AI sentiment analysis, see authenticity and ownership scores, approve or reject registrations, add remarks, and download full audit reports as PDF. Log all registrar actions with timestamps.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/RegistrarDashboard.tsx",
+          "frontend/src/components/RegistrationDetailCard.tsx",
+          "frontend/src/hooks/useRegistrarActions.ts",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/RegistrarDashboard.tsx",
+          "frontend/src/components/RegistrationDetailCard.tsx",
+          "frontend/src/App.tsx"
+        ]
+      }
+    ]
+  },
+  "changedFiles": [
+    "backend/authorization/MixinAuthorization.mo",
+    "backend/authorization/access-control.mo",
+    "backend/blob-storage/Mixin.mo",
+    "backend/blob-storage/Storage.mo",
+    "backend/main.mo",
+    "build-request.json",
+    "build-template/Dockerfile",
+    "build-template/LICENSE",
+    "build-template/README.md",
+    "build-template/deploy.sh",
+    "build-template/icp.yaml",
+    "build-template/package.json",
+    "build-template/pnpm-lock.yaml",
+    "build-template/pnpm-workspace.yaml",
+    "build-template/scripts/prune-unused-images.js",
+    "build-template/scripts/resize-images.js",
+    "build-template/src/backend/canister.yaml",
+    "build-template/src/backend/system-idl/aaaaa-aa.did",
+    "build-template/src/frontend/canister.yaml",
+    "build-template/src/frontend/components.json",
+    "build-template/src/frontend/env.json",
+    "build-template/src/frontend/eslint-rules/no-bigint-in-query-keys.js",
+    "build-template/src/frontend/eslint-rules/require-internet-identity-provider.js",
+    "build-template/src/frontend/eslint.config.js",
+    "build-template/src/frontend/package.json",
+    "build-template/src/frontend/postcss.config.js",
+    "build-template/src/frontend/src/components/ui/accordion.tsx",
+    "build-template/src/frontend/src/components/ui/alert-dialog.tsx",
+    "build-template/src/frontend/src/components/ui/alert.tsx",
+    "build-template/src/frontend/src/components/ui/aspect-ratio.tsx",
+    "build-template/src/frontend/src/components/ui/avatar.tsx",
+    "build-template/src/frontend/src/components/ui/badge.tsx",
+    "build-template/src/frontend/src/components/ui/breadcrumb.tsx",
+    "build-template/src/frontend/src/components/ui/button.tsx",
+    "build-template/src/frontend/src/components/ui/calendar.tsx",
+    "build-template/src/frontend/src/components/ui/card.tsx",
+    "build-template/src/frontend/src/components/ui/carousel.tsx",
+    "build-template/src/frontend/src/components/ui/chart.tsx",
+    "build-template/src/frontend/src/components/ui/checkbox.tsx",
+    "build-template/src/frontend/src/components/ui/collapsible.tsx",
+    "build-template/src/frontend/src/components/ui/command.tsx",
+    "build-template/src/frontend/src/components/ui/context-menu.tsx",
+    "build-template/src/frontend/src/components/ui/dialog.tsx",
+    "build-template/src/frontend/src/components/ui/drawer.tsx",
+    "build-template/src/frontend/src/components/ui/dropdown-menu.tsx",
+    "build-template/src/frontend/src/components/ui/form.tsx",
+    "build-template/src/frontend/src/components/ui/hover-card.tsx",
+    "build-template/src/frontend/src/components/ui/input-otp.tsx",
+    "build-template/src/frontend/src/components/ui/input.tsx",
+    "build-template/src/frontend/src/components/ui/label.tsx",
+    "build-template/src/frontend/src/components/ui/menubar.tsx",
+    "build-template/src/frontend/src/components/ui/navigation-menu.tsx",
+    "build-template/src/frontend/src/components/ui/pagination.tsx",
+    "build-template/src/frontend/src/components/ui/popover.tsx",
+    "build-template/src/frontend/src/components/ui/progress.tsx",
+    "build-template/src/frontend/src/components/ui/radio-group.tsx",
+    "build-template/src/frontend/src/components/ui/resizable.tsx",
+    "build-template/src/frontend/src/components/ui/scroll-area.tsx",
+    "build-template/src/frontend/src/components/ui/select.tsx",
+    "build-template/src/frontend/src/components/ui/separator.tsx",
+    "build-template/src/frontend/src/components/ui/sheet.tsx",
+    "build-template/src/frontend/src/components/ui/sidebar.tsx",
+    "build-template/src/frontend/src/components/ui/skeleton.tsx",
+    "build-template/src/frontend/src/components/ui/slider.tsx",
+    "build-template/src/frontend/src/components/ui/sonner.tsx",
+    "build-template/src/frontend/src/components/ui/switch.tsx",
+    "build-template/src/frontend/src/components/ui/table.tsx",
+    "build-template/src/frontend/src/components/ui/tabs.tsx",
+    "build-template/src/frontend/src/components/ui/textarea.tsx",
+    "build-template/src/frontend/src/components/ui/toggle-group.tsx",
+    "build-template/src/frontend/src/components/ui/toggle.tsx",
+    "build-template/src/frontend/src/components/ui/tooltip.tsx",
+    "build-template/src/frontend/src/hooks/use-mobile.tsx",
+    "build-template/src/frontend/src/lib/utils.ts",
+    "build-template/src/frontend/tsconfig.json",
+    "build-template/src/frontend/vite.config.js",
+    "build-template/tsconfig.json",
+    "caffeine.lock.json",
+    "feature_evidence.json",
+    "frontend-file-summaries.txt",
+    "frontend-implementation-plan.json",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/public/assets/generated/avatar-placeholder.dim_128x128.png",
+    "frontend/public/assets/generated/dashboard-bg.dim_1920x1080.png",
+    "frontend/public/assets/generated/doc-upload.dim_96x96.png",
+    "frontend/public/assets/generated/govt-seal.dim_64x64.png",
+    "frontend/public/assets/generated/verified-badge.dim_48x48.png",
+    "frontend/public/assets/generated/video-icon.dim_80x80.png",
+    "frontend/public/assets/generated/warning-shield.dim_64x64.png",
+    "frontend/src/App.tsx",
+    "frontend/src/backend.d.ts",
+    "frontend/src/backend.ts",
+    "frontend/src/camera/useCamera.ts",
+    "frontend/src/components/DocumentUploadCard.tsx",
+    "frontend/src/components/FaceVerification.tsx",
+    "frontend/src/components/Layout.tsx",
+    "frontend/src/components/ProfileSetupModal.tsx",
+    "frontend/src/components/RegistrationDetailCard.tsx",
+    "frontend/src/components/SignatureCapture.tsx",
+    "frontend/src/components/VideoConsentRecorder.tsx",
+    "frontend/src/config.ts",
+    "frontend/src/declarations/backend.did.d.ts",
+    "frontend/src/declarations/backend.did.js",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/index.css",
+    "frontend/src/main.tsx",
+    "frontend/src/pages/CitizenDashboard.tsx",
+    "frontend/src/pages/DocumentManagement.tsx",
+    "frontend/src/pages/HomePage.tsx",
+    "frontend/src/pages/LandRegistration.tsx",
+    "frontend/src/pages/RegistrarDashboard.tsx",
+    "frontend/src/pages/VideoConsent.tsx",
+    "frontend/src/ui-summary.json",
+    "frontend/src/utils/StorageClient.ts",
+    "frontend/src/utils/faceMatching.ts",
+    "frontend/src/utils/urlParams.ts",
+    "frontend/tailwind.config.js",
+    "project_state.json",
+    "scratch/component-selection.json",
+    "spec.md",
+    "spec_vs_diff_report.json"
+  ]
+}

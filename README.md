@@ -1,2 +1,3 @@
-# faceless-ai-based-online-land-registration-with-video-consent-ownership-verifica
-Exported from Caffeine project: Faceless AI-Based Online Land Registration with Video Consent &amp; Ownership Verification
+## Faceless AI-Based Online Land Registration with Video Consent &amp; Ownership Verification
+
+To run app build and run docker image: `docker build -t app . docker run -it --network host app`

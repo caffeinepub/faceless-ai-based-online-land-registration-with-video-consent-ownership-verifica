@@ -1,0 +1,260 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Frontend Implementation for AI-Based Online Land Registration System",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Implement Internet Identity authentication with role-based access control UI supporting Citizen, Registrar, and Admin roles",
+      "acceptanceCriteria": [
+        "Users can authenticate using Internet Identity",
+        "System supports three distinct roles with appropriate permissions",
+        "User role is stored and persisted across sessions",
+        "Role determines dashboard and feature access"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/LoginButton.tsx",
+          "operation": "create",
+          "description": "Create Internet Identity login button component using the authorization component. Use the useInternetIdentity hook to handle login/logout flows. Clear query cache on logout. Verify the authorization component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/RoleBasedRoute.tsx",
+          "operation": "create",
+          "description": "Create route guard component that checks user role from getCallerUserProfile backend capability and restricts access based on AppRole (citizen, registrar, admin). Show AccessDenied screen for unauthorized users."
+        },
+        {
+          "path": "frontend/src/hooks/useUserRole.ts",
+          "operation": "create",
+          "description": "Create hook that fetches current user's role via getCallerUserProfile and provides role-checking helpers (isCitizen, isRegistrar, isAdmin). Use React Query for caching."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire LoginButton into main app layout. Add authentication state checks to ensure users must be logged in before seeing application data. Integrate RoleBasedRoute guards for protected routes."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Create user profile creation form with all required fields including photograph and digital signature upload",
+      "acceptanceCriteria": [
+        "Profile form displays all required fields",
+        "Photograph upload accepts common image formats",
+        "Digital signature can be drawn on canvas or uploaded",
+        "Profile data is validated before submission",
+        "Profile data is stored encrypted in backend",
+        "User cannot proceed without completing profile"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/ProfileSetupModal.tsx",
+          "operation": "create",
+          "description": "Create modal form for first-time profile setup collecting Full Name, Date of Birth, Address, Government ID number, Phone, Email. Include photograph upload using blob-storage component's ExternalBlob.fromBytes. Include signature capture canvas or upload option. Use the blob-storage component for file uploads. Submit via saveCallerUserProfile backend capability. Prevent modal dismissal until profile is complete. Verify the blob-storage component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/SignatureCapture.tsx",
+          "operation": "create",
+          "description": "Create component with HTML5 canvas for drawing digital signature with clear/redo buttons, or file upload option. Export signature as image blob using canvas.toBlob and convert to ExternalBlob."
+        },
+        {
+          "path": "frontend/src/hooks/useUserProfile.ts",
+          "operation": "create",
+          "description": "Create hook using React Query to fetch getCallerUserProfile and manage profile state. Return isLoading, isFetched, and userProfile to support proper profile setup modal visibility logic as shown in authorization component usage."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Show ProfileSetupModal when user is authenticated but profile is null. Use the pattern from authorization component usage: showProfileSetup = isAuthenticated && !profileLoading && isFetched && userProfile === null. Block access to main app until profile exists."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Build Document Management page for uploading and previewing Government ID, Property documents, Sale deed, and Land records",
+      "acceptanceCriteria": [
+        "Users can upload multiple document types with clear categorization",
+        "Uploaded documents can be previewed before submission",
+        "System extracts and displays document metadata",
+        "Duplicate documents are detected and flagged",
+        "Documents are stored securely in backend"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/DocumentManagement.tsx",
+          "operation": "create",
+          "description": "Create page with categorized file upload sections for each DocType (idProof, propertyTitle, saleDeed, evidence). Use blob-storage component's ExternalBlob.fromBytes for file uploads with progress tracking via withUploadProgress. Display document previews using getDirectURL for images/PDFs. Extract and show file metadata (name, size, type, uploadDate). Call uploadDocument backend capability. Implement client-side duplicate detection by comparing file hashes or names. Verify the blob-storage component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/DocumentUploadCard.tsx",
+          "operation": "create",
+          "description": "Create reusable card component for uploading single document with drag-drop zone, file type validation, preview thumbnail, metadata display, and progress bar during upload."
+        },
+        {
+          "path": "frontend/src/hooks/useDocuments.ts",
+          "operation": "create",
+          "description": "Create hook for document operations: fetch getMyDocuments, upload via uploadDocument, and manage document list state with React Query. Include mutations for upload with optimistic updates."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for /documents mapped to DocumentManagement page. Wrap with RoleBasedRoute to ensure only authenticated users with profiles can access."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Create face matching system using webcam to verify live face against profile photo before video consent",
+      "acceptanceCriteria": [
+        "Webcam captures live face image",
+        "Live face is compared against stored profile photo",
+        "Similarity score is calculated and displayed",
+        "Video recording is blocked if similarity is below threshold",
+        "Error message is displayed on face mismatch",
+        "User can retry face verification",
+        "After 3 failed attempts, case is flagged for manual review",
+        "Video consent module is only accessible after successful face match"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/FaceVerification.tsx",
+          "operation": "create",
+          "description": "Create component using camera component's useCamera hook to capture live face. Display camera preview with explicit dimensions (min-height or aspect-ratio wrapper). Show capture button on preview. After capture, perform simulated face comparison against user profile photoUrl (since real AI is not available). Generate mock similarity score. If score < 70, show 'Face mismatch detected. Please try again.' and allow retry. Track attempt count; after 3 failures, show manual review message. Only enable 'Proceed to Video Consent' button after successful match. Use camera component's videoRef, canvasRef, capturePhoto, startCamera, stopCamera, and handle camera errors gracefully. Verify the camera component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/utils/faceMatching.ts",
+          "operation": "create",
+          "description": "Create utility with simulated face matching logic (placeholder since real AI unavailable). Accept two image blobs, return mock similarity score between 0-100. Add random variation to simulate realistic matching."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Build Land Registration form accessible only after document verification passes",
+      "acceptanceCriteria": [
+        "Form displays all required property fields",
+        "Form is only accessible after document verification passes",
+        "All fields are validated before submission",
+        "Property registration data is stored in backend"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/LandRegistration.tsx",
+          "operation": "create",
+          "description": "Create form page collecting Property Survey Number, Property Address, Buyer Details, Seller Details, Market Value, Land Area. Check document verification status via getMyDocuments and filter for verified documents. Block form access if no verified documents exist; show verification pending message. Validate all fields before submission. Call createLandRegistration backend capability with LandRegistration object including generated UUID for id and registrationId."
+        },
+        {
+          "path": "frontend/src/hooks/useRegistrations.ts",
+          "operation": "create",
+          "description": "Create hook for registration operations: fetch getMyRegistrations, create via createLandRegistration, and manage registration state with React Query."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for /register-land mapped to LandRegistration page. Wrap with RoleBasedRoute for citizen access only."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Implement live video consent recording with personalized script, liveness detection, and continuous face matching",
+      "acceptanceCriteria": [
+        "Legal consent script is personalized with user name and property address",
+        "Live camera preview is visible during recording",
+        "Liveness detection prompts user to blink or turn head",
+        "Recording is limited to 30 seconds",
+        "Pre-recorded video uploads are blocked",
+        "User can re-record if needed",
+        "Continuous face matching occurs during recording",
+        "Recording stops immediately if face mismatch detected during video"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/VideoConsentRecorder.tsx",
+          "operation": "create",
+          "description": "Create component using camera component's useCamera hook for video recording. Display personalized consent script: 'I, [Name], voluntarily agree to register the property located at [Property Address]. I confirm that this transaction is made without force, coercion, or pressure.' Use MediaRecorder API to record video stream from camera. Show live camera preview with stable dimensions. Implement simulated liveness detection prompts (blink/turn head) since real AI unavailable. Limit recording to 30 seconds with countdown timer. Block file uploads (only live recording allowed). Provide re-record button. During recording, periodically capture frames and simulate face matching against profile photo; stop recording immediately if mismatch detected. Convert recorded video to blob, then to ExternalBlob. Verify the camera component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/VideoConsent.tsx",
+          "operation": "create",
+          "description": "Create page that first requires successful FaceVerification before showing VideoConsentRecorder. Pass user profile and selected registration details to recorder for script personalization. After successful recording, call uploadConsentVideo backend capability with VideoConsent object. Ensure this page is only accessible after land registration form completion."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for /video-consent mapped to VideoConsent page. Wrap with RoleBasedRoute for citizen access. Ensure navigation guards check that land registration exists before allowing access."
+        }
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "summary": "Build Registrar Dashboard with pending registration review, document viewing, video playback, AI analysis display, and approval/rejection actions",
+      "acceptanceCriteria": [
+        "Registrar dashboard displays list of pending registrations",
+        "Registrar can view detailed document verification reports",
+        "Consent videos can be played within dashboard",
+        "AI sentiment analysis results are displayed",
+        "Authenticity and ownership scores are visible",
+        "Registrar can approve or reject each registration",
+        "Registrar can add text remarks to registrations",
+        "Full audit report can be downloaded as PDF",
+        "All registrar actions are logged with timestamps in audit log"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/RegistrarDashboard.tsx",
+          "operation": "create",
+          "description": "Create registrar-only dashboard listing pending registrations via allRegistrations filtered by pending status. Display table with registration details. For each registration, show expandable detail view with: linked documents via allDocuments, document verification scores (ownershipMatchScore, authenticityScore, verificationStatus), video consent playback using blob-storage's getDirectURL, and sentiment analysis (consentScore, coersionScore, sentimentScore). Provide approve/reject buttons calling approveReview/rejectReview backend capabilities. Include textarea for remarks. Add download audit report button (client-side PDF generation using jsPDF or similar). Show timestamp for all actions."
+        },
+        {
+          "path": "frontend/src/components/RegistrationDetailCard.tsx",
+          "operation": "create",
+          "description": "Create card component displaying single registration with all verification data, video player, AI analysis scores, and approve/reject action buttons. Use blob-storage's getDirectURL for video playback."
+        },
+        {
+          "path": "frontend/src/hooks/useRegistrarActions.ts",
+          "operation": "create",
+          "description": "Create hook for registrar operations: fetch allRegistrations, allDocuments, allVideoConsents, and mutations for approveReview, rejectReview with React Query."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for /registrar-dashboard mapped to RegistrarDashboard page. Wrap with RoleBasedRoute to restrict access to registrar and admin roles only."
+        }
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "summary": "Apply professional government-themed design with deep blue and white colors, accessibility, mobile responsiveness, and smooth transitions",
+      "acceptanceCriteria": [
+        "Application uses deep blue and white as primary colors",
+        "UI follows government-style professional design patterns",
+        "All pages are mobile responsive",
+        "Transitions between pages and interactions are smooth",
+        "UI meets basic accessibility standards (contrast, focus states, keyboard navigation)"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Apply deep blue (#1e3a8a, #1e40af) and white (#ffffff, #f8fafc) as primary colors in global CSS. Add smooth transition utilities (transition-all, duration-300). Ensure accessible contrast ratios. Include focus-visible styles for keyboard navigation."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Configure Tailwind with government theme: deep blue primary (#1e3a8a), white backgrounds, professional typography (Inter or Roboto). Add smooth transition defaults. Ensure mobile-first responsive breakpoints are configured."
+        },
+        {
+          "path": "frontend/src/components/Layout.tsx",
+          "operation": "create",
+          "description": "Create layout component with government-style header including govt-seal.dim_64x64.png from frontend/public/assets/generated/govt-seal.dim_64x64.png, navigation, and footer. Use deep blue header with white text. Include subtle dashboard-bg.dim_1920x1080.png from frontend/public/assets/generated/dashboard-bg.dim_1920x1080.png as background pattern. Ensure mobile-responsive navigation (hamburger menu on mobile). Include LoginButton in header."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wrap all routes with Layout component for consistent government-themed design across all pages."
+        }
+      ]
+    }
+  ]
+}

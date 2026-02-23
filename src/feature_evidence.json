@@ -1,0 +1,186 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-implement-internet-identity-authentication-with-role-based-access-control-supporting-three-roles-citizen-registrar-and-admin-store-user-roles-and-google-id-equivalents-securely-in-the-backend",
+      "featureTitle": "Implement Internet Identity authentication with role-based access control supporting three roles: Citizen, Registrar, and Admin. Store user roles and Google ID equivalents securely in the backend.",
+      "files": [
+        "frontend/src/App.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "camera@1.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-a-user-profile-creation-form-that-collects-full-name-date-of-birth-address-aadhaar-government-id-phone-number-email-passport-size-photograph-upload-and-digital-signature-drawing-canvas-or-image-upload-store-all-profile-data-in-the-backend-with-encryption",
+      "featureTitle": "Create a user profile creation form that collects: Full Name, Date of Birth, Address, Aadhaar/Government ID, Phone number, Email, passport-size photograph upload, and digital signature (drawing canvas or image upload). Store all profile data in the backend with encryption.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/ProfileSetupModal.tsx",
+        "frontend/src/components/SignatureCapture.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "camera@1.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-a-document-management-page-where-users-can-upload-government-id-proof-property-ownership-documents-sale-deed-and-supporting-land-records-include-document-preview-functionality-file-metadata-extraction-and-duplicate-detection",
+      "featureTitle": "Build a Document Management page where users can upload Government ID proof, Property ownership documents, Sale deed, and Supporting land records. Include document preview functionality, file metadata extraction, and duplicate detection.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/DocumentUploadCard.tsx",
+        "frontend/src/pages/DocumentManagement.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "camera@1.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-a-face-matching-system-that-captures-live-face-from-webcam-and-compares-it-with-the-uploaded-profile-photograph-generate-a-similarity-score-if-match-score-is-below-threshold-block-video-recording-and-display-face-mismatch-detected-please-try-again-allow-retry-and-flag-for-manual-verification-after-repeated-failures-only-proceed-to-video-consent-if-face-matches",
+      "featureTitle": "Create a face matching system that captures live face from webcam and compares it with the uploaded profile photograph. Generate a similarity score. If match score is below threshold, block video recording and display 'Face mismatch detected. Please try again.' Allow retry, and flag for manual verification after repeated failures. Only proceed to video consent if face matches.",
+      "files": [
+        "frontend/src/components/FaceVerification.tsx",
+        "frontend/src/utils/faceMatching.ts"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "camera@1.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-a-land-registration-form-where-users-enter-property-survey-number-property-address-buyer-details-seller-details-market-value-and-land-area-make-this-form-accessible-only-after-documents-are-verified",
+      "featureTitle": "Build a Land Registration form where users enter Property Survey Number, Property Address, Buyer Details, Seller Details, Market Value, and Land Area. Make this form accessible only after documents are verified.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/pages/LandRegistration.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "camera@1.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-a-live-video-consent-recording-module-that-displays-a-dynamically-generated-legal-consent-script-i-name-voluntarily-agree-to-register-the-property-located-at-property-address-i-confirm-that-this-transaction-is-made-without-force-coercion-or-pressure-include-live-camera-preview-liveness-detection-blink-turn-head-30-second-recording-limit-prevention-of-pre-recorded-video-uploads-and-re-record-option-stop-recording-immediately-if-live-face-during-video-does-not-match-profile-photo",
+      "featureTitle": "Implement a live video consent recording module that displays a dynamically generated legal consent script: 'I, [Name], voluntarily agree to register the property located at [Property Address]. I confirm that this transaction is made without force, coercion, or pressure.' Include live camera preview, liveness detection (blink/turn head), 30-second recording limit, prevention of pre-recorded video uploads, and re-record option. Stop recording immediately if live face during video does not match profile photo.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/VideoConsentRecorder.tsx",
+        "frontend/src/pages/VideoConsent.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "camera@1.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-a-registrar-dashboard-that-allows-registrars-to-view-pending-registrations-review-document-verification-reports-play-consent-videos-view-ai-sentiment-analysis-see-authenticity-and-ownership-scores-approve-or-reject-registrations-add-remarks-and-download-full-audit-reports-as-pdf-log-all-registrar-actions-with-timestamps",
+      "featureTitle": "Build a Registrar Dashboard that allows registrars to view pending registrations, review document verification reports, play consent videos, view AI sentiment analysis, see authenticity and ownership scores, approve or reject registrations, add remarks, and download full audit reports as PDF. Log all registrar actions with timestamps.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/RegistrationDetailCard.tsx",
+        "frontend/src/pages/RegistrarDashboard.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "camera@1.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-9"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-apply-a-professional-government-themed-visual-design-with-deep-blue-and-white-color-scheme-ensure-the-ui-is-clean-accessible-mobile-responsive-and-includes-smooth-transitions-throughout-the-application",
+      "featureTitle": "Apply a professional government-themed visual design with deep blue and white color scheme. Ensure the UI is clean, accessible, mobile responsive, and includes smooth transitions throughout the application.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/Layout.tsx",
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "camera@1.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-11"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

@@ -1,0 +1,174 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "AI-based online land registration system with Google OAuth, document verification, face matching, live video consent recording, AI sentiment analysis, and registrar approval workflow. Prevents fraud, impersonation, and forced consent.",
+  "architectural_notes": [
+    "Next.js frontend with Tailwind CSS, Face-api.js, and MediaRecorder API",
+    "Node.js + Express backend with Python AI microservice",
+    "MongoDB database with encrypted data at rest",
+    "Google OAuth for authentication, JWT for session management",
+    "AI integration: Whisper (speech-to-text), HuggingFace sentiment model, Face recognition library, TensorFlow.js for liveness detection",
+    "Security: HTTPS only, end-to-end encryption, AWS S3 file storage, rate limiting, anti-deepfake detection, role-based access control",
+    "Professional government UI: deep blue + white theme, mobile responsive, accessible",
+    "Immutable audit logging for all registrar actions"
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Government seal/emblem icon for header and official documents (govt-seal.dim_64x64.png)\n- Professional background pattern for dashboard pages showing subtle geometric government-style design (dashboard-bg.dim_1920x1080.png)\n- Placeholder avatar icon for user profiles before photo upload (avatar-placeholder.dim_128x128.png)\n- Document upload icon illustration showing paper with upload arrow (doc-upload.dim_96x96.png)\n- Video camera icon for consent recording section (video-icon.dim_80x80.png)\n- Checkmark badge icon for verified status indicators (verified-badge.dim_48x48.png)\n- Warning shield icon for security and verification alerts (warning-shield.dim_64x64.png)",
+  "existing_features": [
+    {
+      "id": "feature-implement-internet-identity-authentication-with-role-based-access-control-supporting-three-roles-citizen-registrar-and-admin-store-user-roles-and-google-id-equivalents-securely-in-the-backend",
+      "title": "Implement Internet Identity authentication with role-based access control supporting three roles: Citizen, Registrar, and Admin. Store user roles and Google ID equivalents securely in the backend.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-user-profile-creation-form-that-collects-full-name-date-of-birth-address-aadhaar-government-id-phone-number-email-passport-size-photograph-upload-and-digital-signature-drawing-canvas-or-image-upload-store-all-profile-data-in-the-backend-with-encryption",
+      "title": "Create a user profile creation form that collects: Full Name, Date of Birth, Address, Aadhaar/Government ID, Phone number, Email, passport-size photograph upload, and digital signature (drawing canvas or image upload). Store all profile data in the backend with encryption.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-a-document-management-page-where-users-can-upload-government-id-proof-property-ownership-documents-sale-deed-and-supporting-land-records-include-document-preview-functionality-file-metadata-extraction-and-duplicate-detection",
+      "title": "Build a Document Management page where users can upload Government ID proof, Property ownership documents, Sale deed, and Supporting land records. Include document preview functionality, file metadata extraction, and duplicate detection.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-face-matching-system-that-captures-live-face-from-webcam-and-compares-it-with-the-uploaded-profile-photograph-generate-a-similarity-score-if-match-score-is-below-threshold-block-video-recording-and-display-face-mismatch-detected-please-try-again-allow-retry-and-flag-for-manual-verification-after-repeated-failures-only-proceed-to-video-consent-if-face-matches",
+      "title": "Create a face matching system that captures live face from webcam and compares it with the uploaded profile photograph. Generate a similarity score. If match score is below threshold, block video recording and display 'Face mismatch detected. Please try again.' Allow retry, and flag for manual verification after repeated failures. Only proceed to video consent if face matches.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-a-land-registration-form-where-users-enter-property-survey-number-property-address-buyer-details-seller-details-market-value-and-land-area-make-this-form-accessible-only-after-documents-are-verified",
+      "title": "Build a Land Registration form where users enter Property Survey Number, Property Address, Buyer Details, Seller Details, Market Value, and Land Area. Make this form accessible only after documents are verified.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-live-video-consent-recording-module-that-displays-a-dynamically-generated-legal-consent-script-i-name-voluntarily-agree-to-register-the-property-located-at-property-address-i-confirm-that-this-transaction-is-made-without-force-coercion-or-pressure-include-live-camera-preview-liveness-detection-blink-turn-head-30-second-recording-limit-prevention-of-pre-recorded-video-uploads-and-re-record-option-stop-recording-immediately-if-live-face-during-video-does-not-match-profile-photo",
+      "title": "Implement a live video consent recording module that displays a dynamically generated legal consent script: 'I, [Name], voluntarily agree to register the property located at [Property Address]. I confirm that this transaction is made without force, coercion, or pressure.' Include live camera preview, liveness detection (blink/turn head), 30-second recording limit, prevention of pre-recorded video uploads, and re-record option. Stop recording immediately if live face during video does not match profile photo.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-a-registrar-dashboard-that-allows-registrars-to-view-pending-registrations-review-document-verification-reports-play-consent-videos-view-ai-sentiment-analysis-see-authenticity-and-ownership-scores-approve-or-reject-registrations-add-remarks-and-download-full-audit-reports-as-pdf-log-all-registrar-actions-with-timestamps",
+      "title": "Build a Registrar Dashboard that allows registrars to view pending registrations, review document verification reports, play consent videos, view AI sentiment analysis, see authenticity and ownership scores, approve or reject registrations, add remarks, and download full audit reports as PDF. Log all registrar actions with timestamps.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-apply-a-professional-government-themed-visual-design-with-deep-blue-and-white-color-scheme-ensure-the-ui-is-clean-accessible-mobile-responsive-and-includes-smooth-transitions-throughout-the-application",
+      "title": "Apply a professional government-themed visual design with deep blue and white color scheme. Ensure the UI is clean, accessible, mobile responsive, and includes smooth transitions throughout the application.",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Google OAuth authentication with role-based access (Citizen, Registrar, Admin)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "User profile creation with personal details, photo upload, and digital signature",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Document management page with upload, preview, OCR extraction, and AI authenticity verification",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "AI document verification: OCR, tampering detection, owner name matching, ownership and authenticity scoring",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Face matching system: compare live webcam capture with profile photo before video recording",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Land registration flow: property details entry (survey number, address, buyer/seller, value, area)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Live video consent recording with liveness detection, dynamic legal script, and anti-upload protection",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "AI video analysis: speech-to-text, sentiment analysis, coercion detection, confidence scoring",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-9",
+      "summary": "Registrar dashboard: view pending registrations, AI reports, approve/reject, download audit PDF",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-10",
+      "summary": "MongoDB database with encrypted storage for users, profiles, documents, registrations, video consents, AI reports, and audit logs",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-14",
+      "summary": "Implement AI document verification that performs OCR text extraction, validates document format, checks tampering indicators, matches owner name with profile name, and cross-checks ID number consistency. Generate and display Ownership match score, Authenticity score, and Verification status. Block registration if mismatch detected.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-18",
+      "summary": "Create AI video analysis functionality that extracts audio from recorded consent video, converts speech to text, verifies required legal keywords, and performs sentiment analysis (confidence detection, stress detection, hesitation detection, emotional polarity). Generate and store: Consent Confidence Score, Coercion Risk Score, Final AI Recommendation, video file, transcript, sentiment report, face match score, timestamp, and IP log.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-20",
+      "summary": "Design and implement a backend data model with collections for Users, Profiles, Documents, Registrations, VideoConsents, AIReports, and AuditLogs. Encrypt all sensitive data at rest. Implement immutable audit logging for all critical operations.",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Faceless AI-Based Online Land Registration with Video Consent & Ownership Verification",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}
